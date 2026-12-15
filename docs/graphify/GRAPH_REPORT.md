@@ -1,7 +1,7 @@
-# Graph Report - MacOS-developer-platform-agent  (2026-12-07)
+# Graph Report - MacOS-developer-platform-agent  (2026-12-15)
 
 ## Corpus Check
-- 104 files · ~133,556 words
+- 104 files · ~133,304 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .example 2, (none) 1, .jsonl 1)
 
