@@ -1,4 +1,4 @@
-# Graph Report - MacOS-developer-platform-agent  (2026-12-15)
+# Graph Report - MacOS-developer-platform-agent  (2026-12-21)
 
 ## Corpus Check
 - 104 files · ~133,304 words
@@ -6,7 +6,7 @@
 - Unclassified: 6 file(s) not represented in the graph (top: .example 2, (none) 1, .jsonl 1)
 
 ## Summary
-- 1178 nodes · 2221 edges · 81 communities (47 shown, 34 thin omitted)
+- 1178 nodes · 2220 edges · 82 communities (46 shown, 36 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 179 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
@@ -14,32 +14,32 @@
 - KnowledgeGraph
 - engine.py
 - IronClawClient
-- EventBus
 - config.yaml
 - package.json
+- EventBus
 - test_knowledge_tools.py
-- secrets.py
 - main.py
+- secrets.py
 - integrations
 - ToolRegistry
 - get_session()
 - EmbeddingStore
+- pathlib
 - create_app()
 - init_db()
 - TestEnvironment
-- logging
 - _register_tools()
 - api.ts
 - TestMacOSPaths
 - test_workflow_loader.py
+- test_platform_e2e.py
 - embeddings.py
+- logging
 - compilerOptions
 - .handle_message()
+- types.py
 - args
-- test_backend_orchestrator.py
-- test_event_gateway.py
 - gmail.py
-- test_platform_e2e.py
 - build_failed.yaml
 - feeds/page.tsx
 - markets/page.tsx
@@ -48,12 +48,11 @@
 - .get_messages()
 - jira_integration.py
 - react
-- types.py
+- test_event_gateway.py
 - confluence.py
 - jenkins.py
 - httpx
 - app/page.tsx
-- TestBackendToolRegistry
 - jira_created.yaml
 - models.py
 - server.py
@@ -61,16 +60,18 @@
 - SlackCommandGateway
 - ModelSelector.tsx
 - TestServiceHealth
+- pytest
 - launcher.py
 - full_app()
 - TestDashboardAPI
 - conversations/page.tsx
 - events/page.tsx
 - workflow-runs/page.tsx
-- pytest
 - TestDashboardReadsWebhookData
+- TestBackendToolRegistry
 - next.config.js
 - start.sh
+- TestGitHubWebhook
 - TestSlackWebhook
 - build.sh
 - setup.sh
@@ -104,7 +105,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (81 total, 34 thin omitted)
+## Communities (82 total, 36 thin omitted)
 
 ### Community 0 - "KnowledgeGraph"
 Cohesion: 0.06
@@ -118,29 +119,29 @@ Nodes (20): AgentLog, WorkflowRun, _get_nested(), _log_to_db(), _render_template
 Cohesion: 0.07
 Nodes (7): IronClawClient, client(), TestHealth, TestInterpret, TestPlan, TestSelectTools, TestSummarize
 
-### Community 3 - "EventBus"
-Cohesion: 0.06
-Nodes (13): EventBus, _consume(), env_secrets(), event_bus(), memory(), _reset_db_globals(), _reset_secrets_cache(), tmp_workflow_dir() (+5 more)
-
-### Community 4 - "config.yaml"
+### Community 3 - "config.yaml"
 Cohesion: 0.04
 Nodes (45): agent, max_tokens, name, system_prompt, temperature, version, database, echo (+37 more)
 
-### Community 5 - "package.json"
+### Community 4 - "package.json"
 Cohesion: 0.06
 Nodes (37): dependencies, next@^14.1.0, react@^18.2.0, react-dom@^18.2.0, recharts@^3.8.0, devDependencies, autoprefixer@^10.4.17, postcss@^8.4.33 (+29 more)
+
+### Community 5 - "EventBus"
+Cohesion: 0.08
+Nodes (5): EventBus, _consume(), bus(), _no_redis(), TestEventBusFallback
 
 ### Community 6 - "test_knowledge_tools.py"
 Cohesion: 0.08
 Nodes (9): KnowledgeTools, _sqlite_in_memory(), TestExplainSystem, TestFindRelatedDocs, TestFindRepo, TestKnowledgeToolDefinitions, TestSearch, TestTraceCommit (+1 more)
 
-### Community 7 - "secrets.py"
+### Community 7 - "main.py"
+Cohesion: 0.10
+Nodes (12): _build_ironclaw(), cli(), index(), main(), reindex_embeddings(), run(), _start_cloudflared(), _start_ironclaw() (+4 more)
+
+### Community 8 - "secrets.py"
 Cohesion: 0.07
 Nodes (8): AppSecrets, get_secrets(), redact(), RedactingFilter, TestAppSecrets, TestRedact, TestRedactingFilter, TestVerifyWebhookSignature
-
-### Community 8 - "main.py"
-Cohesion: 0.10
-Nodes (10): _build_ironclaw(), cli(), index(), main(), reindex_embeddings(), run(), _start_cloudflared(), _start_ironclaw() (+2 more)
 
 ### Community 9 - "integrations"
 Cohesion: 0.06
@@ -158,11 +159,15 @@ Nodes (16): get_session(), api_chat_delete(), api_chat_messages(), api_chat_sess
 Cohesion: 0.14
 Nodes (7): Document, Embedding, EmbeddingStore, TestKnowledgePipeline, TestEmbeddingStore, TestDocumentModel, TestEmbeddingModel
 
-### Community 13 - "create_app()"
+### Community 13 - "pathlib"
+Cohesion: 0.13
+Nodes (10): ConversationMemory, env_secrets(), event_bus(), memory(), _reset_db_globals(), _reset_secrets_cache(), tmp_workflow_dir(), tool_registry() (+2 more)
+
+### Community 14 - "create_app()"
 Cohesion: 0.13
 Nodes (11): ChatMessage, create_app(), api_chat_send(), api_model_config_get(), api_model_config_post(), _check_ironclaw(), _get_model_config_path(), _llm_chat() (+3 more)
 
-### Community 14 - "init_db()"
+### Community 15 - "init_db()"
 Cohesion: 0.17
 Nodes (7): Event, _get_database_url(), get_engine(), init_db(), TestDatabaseConnectivity, _use_sqlite(), TestEventModel
 
@@ -178,37 +183,33 @@ Nodes (17): ChatPage(), MessageBubble(), WorkflowsPage(), ChatMessageItem, ChatS
 Cohesion: 0.10
 Nodes (5): TestLoadAllWorkflows, TestLoadProjectWorkflows, TestLoadWorkflow, TestWorkflowAction, TestWorkflowDefinition
 
-### Community 21 - "embeddings.py"
+### Community 21 - "test_platform_e2e.py"
+Cohesion: 0.16
+Nodes (5): Orchestrator, ToolOutput, ironclaw_mock(), orchestrator(), _sqlite_in_memory()
+
+### Community 22 - "embeddings.py"
 Cohesion: 0.15
 Nodes (5): _cosine_similarity(), get_embeddings(), _get_embeddings_ollama(), _get_embeddings_openai(), TestCosineSimilarity
 
-### Community 22 - "compilerOptions"
+### Community 24 - "compilerOptions"
 Cohesion: 0.11
 Nodes (17): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+9 more)
 
-### Community 23 - ".handle_message()"
+### Community 25 - ".handle_message()"
 Cohesion: 0.21
 Nodes (3): TestOrchestratorExecuteTool, TestOrchestratorHandleMessage, TestOrchestratorMemory
 
-### Community 24 - "args"
+### Community 26 - "types.py"
+Cohesion: 0.15
+Nodes (4): AgentEvent, EventSource, TestAgentEvent, TestEventSource
+
+### Community 27 - "args"
 Cohesion: 0.12
 Nodes (16): actions, args, description, on_failure, tool, channel, github_url, owner (+8 more)
 
-### Community 25 - "test_backend_orchestrator.py"
-Cohesion: 0.18
-Nodes (5): Orchestrator, ToolOutput, ironclaw_mock(), orchestrator(), _sqlite_in_memory()
-
-### Community 26 - "test_event_gateway.py"
-Cohesion: 0.13
-Nodes (7): client(), _sqlite_in_memory(), TestGitHubWebhook, TestGmailWebhook, TestHealthEndpoint, TestJenkinsWebhook, TestJiraWebhook
-
-### Community 27 - "gmail.py"
+### Community 28 - "gmail.py"
 Cohesion: 0.20
 Nodes (7): extract_action_items(), _get_credentials_path(), _get_service(), _get_token_path(), read_emails(), send_email(), summarize_thread()
-
-### Community 28 - "test_platform_e2e.py"
-Cohesion: 0.18
-Nodes (4): _stop_all_children(), _stop_child(), memory(), _sqlite_in_memory()
 
 ### Community 29 - "build_failed.yaml"
 Cohesion: 0.13
@@ -238,9 +239,9 @@ Nodes (6): _api(), create_ticket(), _get_config(), get_ticket_details(), link_gi
 Cohesion: 0.19
 Nodes (10): LevelFilter, logLineColor(), LogsPage(), load(), ToolsPage(), fetchLogs(), fetchTools(), LogEntry (+2 more)
 
-### Community 37 - "types.py"
-Cohesion: 0.20
-Nodes (3): AgentEvent, EventSource, TestAgentEvent
+### Community 37 - "test_event_gateway.py"
+Cohesion: 0.17
+Nodes (6): client(), _sqlite_in_memory(), TestGmailWebhook, TestHealthEndpoint, TestJenkinsWebhook, TestJiraWebhook
 
 ### Community 38 - "confluence.py"
 Cohesion: 0.26
@@ -258,23 +259,19 @@ Nodes (5): _api(), _get_token(), read_channel_history(), respond_to_command(), s
 Cohesion: 0.24
 Nodes (10): integrationNames, StatusPage(), StatusValue, toStatus(), Status, StatusCard(), StatusCardProps, statusDotClass() (+2 more)
 
-### Community 42 - "TestBackendToolRegistry"
-Cohesion: 0.17
-Nodes (3): TestBackendToolRegistry, TestToolEntry, TestToolSchema
-
-### Community 43 - "jira_created.yaml"
+### Community 42 - "jira_created.yaml"
 Cohesion: 0.18
 Nodes (10): actions, args, on_failure, tool, channel, text, description, enabled (+2 more)
 
-### Community 45 - "server.py"
+### Community 44 - "server.py"
 Cohesion: 0.20
 Nodes (4): ChatSession, api_chat_new(), health(), _now_iso()
 
-### Community 46 - "test_embeddings.py"
+### Community 45 - "test_embeddings.py"
 Cohesion: 0.27
 Nodes (3): _chunk_text(), _sqlite_in_memory(), TestChunking
 
-### Community 48 - "ModelSelector.tsx"
+### Community 47 - "ModelSelector.tsx"
 Cohesion: 0.31
 Nodes (7): ModelSelector(), handleSave(), PROVIDERS, AvailableModel, fetchModelConfig(), ModelConfig, updateModelConfig()
 
@@ -295,22 +292,22 @@ Cohesion: 0.53
 Nodes (5): formatDuration(), statusBadge(), WorkflowRunsPage(), fetchWorkflowRuns(), WorkflowRun
 
 ## Knowledge Gaps
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **36 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `create_app()` connect `create_app()` to `test_platform_models.py`, `engine.py`, `_log_event()`, `secrets.py`, `main.py`, `get_session()`, `EmbeddingStore`, `server.py`, `init_db()`, `logging`, `full_app()`, `test_event_gateway.py`, `test_platform_e2e.py`?**
+- **Why does `create_app()` connect `create_app()` to `engine.py`, `main.py`, `secrets.py`, `get_session()`, `EmbeddingStore`, `init_db()`, `test_platform_e2e.py`, `logging`, `test_platform_models.py`, `_log_event()`, `test_event_gateway.py`, `server.py`, `full_app()`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `create_app()` (e.g. with `AgentConversation` and `AgentLog`) actually correct?**
   _`create_app()` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **Should `KnowledgeGraph` be split into smaller, more focused modules?**
   _Cohesion score 0.058385093167701865 - nodes in this community are weakly interconnected._
-- **Why does `get_session()` connect `get_session()` to `KnowledgeGraph`, `_log_event()`, `engine.py`, `test_platform_models.py`, `ToolRegistry`, `models.py`, `server.py`, `init_db()`, `create_app()`, `logging`, `EmbeddingStore`, `test_embeddings.py`, `embeddings.py`, `.handle_message()`, `test_backend_orchestrator.py`, `test_event_gateway.py`, `test_platform_e2e.py`?**
+- **Why does `get_session()` connect `get_session()` to `KnowledgeGraph`, `engine.py`, `ToolRegistry`, `EmbeddingStore`, `create_app()`, `init_db()`, `test_platform_e2e.py`, `embeddings.py`, `logging`, `.handle_message()`, `test_platform_models.py`, `_log_event()`, `test_event_gateway.py`, `models.py`, `server.py`, `test_embeddings.py`, `TestGitHubWebhook`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `KnowledgeGraph` (e.g. with `KnowledgeEdge` and `KnowledgeNode`) actually correct?**
   _`KnowledgeGraph` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **Should `engine.py` be split into smaller, more focused modules?**
   _Cohesion score 0.059322033898305086 - nodes in this community are weakly interconnected._
-- **Why does `_register_tools()` connect `_register_tools()` to `jira_integration.py`, `confluence.py`, `jenkins.py`, `main.py`, `httpx`, `ToolRegistry`, `gmail.py`?**
+- **Why does `_register_tools()` connect `_register_tools()` to `main.py`, `ToolRegistry`, `gmail.py`, `jira_integration.py`, `confluence.py`, `jenkins.py`, `httpx`?**
   _High betweenness centrality (0.032) - this node is a cross-community bridge._
